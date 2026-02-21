@@ -14,22 +14,22 @@ Screenshots referenced in the guides live in the repository’s [`screenshots/`]
 
 ### Account & auth
 
-- **[Account](account/README.md)** - Sign in, registration, two-factor auth, password reset, profile, and API keys.
+- **[Account](Account.md)** - Sign in, registration, two-factor auth, password reset, profile, and API keys.
 
 ### Podcasts & episodes
 
-- **[Podcasts](podcasts/README.md)** - Creating a show, settings and artwork, collaborators and permissions.
-- **[Episodes](episodes/README.md)** - Creating episodes, the episode editor, and publishing.
-- **[Segments](segments/README.md)** - Recording, uploading, library inserts, trim/split/silence, transcripts and LLM, making the final episode.
-- **[Library](library/README.md)** - Managing reusable audio (intros, outros, bumpers).
+- **[Podcasts](Podcasts.md)** - Creating a show, settings and artwork, collaborators and permissions.
+- **[Episodes](Episodes.md)** - Creating episodes, the episode editor, and publishing.
+- **[Segments](Segments.md)** - Recording, uploading, library inserts, trim/split/silence, transcripts and LLM, making the final episode.
+- **[Library](Library.md)** - Managing reusable audio (intros, outros, bumpers).
 
 ### Recording & delivery
 
-- **[Group calls](group-calls/README.md)** - WebRTC remote recording: starting and joining calls, settings and recordings.
-- **[Export and delivery](export-and-delivery/README.md)** - Podcast delivery (RSS + audio): overview, S3/R2, FTP/SFTP/WebDAV/IPFS/SMB.
-- **[Public feeds and embed](public-feeds-and-embed/README.md)** - Public feeds and embedding the episode player.
+- **[Group calls](Group-calls.md)** - WebRTC remote recording: starting and joining calls, settings and recordings.
+- **[Export and delivery](Export-and-delivery.md)** - Podcast delivery (RSS + audio): overview, S3/R2, FTP/SFTP/WebDAV/IPFS/SMB.
+- **[Public feeds and embed](Public-feeds-and-embed.md)** - Public feeds and embedding the episode player.
 
 ### Admin & deployment
 
-- **[Admin and settings](admin-and-settings/README.md)** - Global settings, user management, SSO (OIDC/SAML), troubleshooting.
-- **[Deployment](deployment/README.md)** - Docker and Compose, Terraform (AWS/Vultr), environment variables.
+- **[Admin and settings](Admin-and-settings.md)** - Global settings, user management, SSO (OIDC/SAML), troubleshooting.
+- **[Deployment](Deployment.md)** - Docker and Compose, Terraform (AWS/Vultr), environment variables.
