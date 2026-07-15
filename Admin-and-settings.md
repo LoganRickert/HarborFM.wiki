@@ -16,23 +16,26 @@ The **System** tab shows instance version, command status, and system stats (mem
 
 - **Account registration** - Enable or disable whether new users can create accounts.
 - **Public feeds** - Enable or disable public podcast and episode pages and RSS feeds for listeners.
+- **White Label** - Optional name that replaces "HarborFM" on public feed headers, episode pages, and embed players when configured.
 - **Welcome banner** - Optional message shown to users (e.g. on login or dashboard).
+- **Hostname** - Set the public hostname so SSO callbacks, WebRTC public WebSocket URL, and related links stay correct. Changing Hostname updates the WebRTC public WebSocket URL when it still pointed at the previous host. Once set in WebRTC Settings, those values take precedence over `WEBRTC_*` env vars.
 
 ### Defaults and limits
 
 - **Default limits for new users** - Max podcasts, max episodes, max storage per user when they sign up. Can be overridden per user in [User management](#user-management).
+- **`defaultCanStripe`** - Whether newly registered users get Stripe Payments access. Default is on. See [Stripe payments](Stripe-payments.md).
 
 ### Episode output
 
-- **Episode output options** - Default format for rendered episodes (e.g. mono vs stereo, bitrate). Affects **Make Final Episode** output.
+- **Final Episode Output** - Default format for rendered episodes (e.g. mono vs stereo, bitrate). Affects **Build Final Episode** output.
 
 ### Integrations
 
-- **GeoLite2** - MaxMind GeoIP for analytics (country/city). Configure GeoIP credentials and update path if used.
+- **GeoLite2** - MaxMind GeoIP for analytics (country/city). Configure GeoIP credentials and update path if used. See [Analytics](Analytics.md).
 - **Whisper ASR** - URL and options for the Whisper service used to generate transcripts. When set, users can generate transcripts in the episode editor.
-- **LLMs** - Ollama or OpenAI (or compatible) endpoint and API key for segment transcript helpers. When set, users can "ask" the LLM about a segment.
-- **Captcha** - reCAPTCHA or hCaptcha for registration or login if enabled.
-- **Email** - SMTP (or SendGrid etc.) for password reset, verification, and "invite to platform" emails.
+- **LLMs** - Ollama or OpenAI (or compatible) endpoint and API key for segment transcript helpers. When set, users can "ask" the LLM about a segment. Also used for optional review spam checks when enabled.
+- **Captcha** - reCAPTCHA or hCaptcha for registration, login, or public polls/reviews if enabled.
+- **Email** - SMTP (or SendGrid etc.) for password reset, verification, invite emails, review verification, and Stripe token recovery / receipts when configured.
 
 Changes are saved from the Settings page. Some options require environment variables; see the main [README](../blob/main/README.md) ("Docker environment variables") and [Deployment: Environment variables](Deployment.md#environment-variables).
 
@@ -57,7 +60,9 @@ Admins can view and manage users from the **Users** page.
 - **Podcasts** - View the list of podcasts owned by or shared with that user.
 - **Library** - View the user's library (and optionally storage used).
 - **Edit** - Change email, username, or other profile fields; **change password** (set a new password for the user); **disable or enable** the account.
-- **Limits** - Set or override **max podcasts**, **max episodes**, and **max storage** for that user. If they hit a limit (e.g. storage), actions like "Record new section" may be disabled until the limit is raised or they free space.
+- **Limits** - Set or override **max podcasts**, **max episodes**, and **max storage** for that user. If they hit a limit (e.g. storage), actions like Record new section may be disabled until the limit is raised or they free space.
+- **`canStripe`** - Per-user flag for Stripe Payments. When off, that user cannot open Stripe Payments or call Stripe API routes (403). Independent of show role. See [Stripe payments](Stripe-payments.md).
+- **Video generation** - Per-user permission (`canGenerateVideo`) when the instance allows video generation.
 
 ### Invite to platform
 
@@ -66,6 +71,7 @@ When inviting a **collaborator** to a show, if the person doesn't have an accoun
 ### See also
 
 - [Global settings](#global-settings) - Default limits for new users
+- [Stripe payments](Stripe-payments.md) - `defaultCanStripe` / `canStripe`
 - [Podcasts: Collaborators and permissions](Podcasts.md#collaborators-and-permissions)
 - Main [README](../blob/main/README.md) - Permissions, storage limits
 
@@ -127,8 +133,9 @@ You can override binary paths with environment variables; see main [README](../b
 
 ### Group calls not working
 
-- **No "Record" or group-call UI** - Ensure **WebRTC** is enabled: `WEBRTC_ENABLED=1`, and that `WEBRTC_SERVICE_URL` and `WEBRTC_PUBLIC_WS_URL` are set. See main [README](../blob/main/README.md) "WebRTC (group calls)."
+- **No "Record" or group-call UI** - Ensure **WebRTC** is enabled: `WEBRTC_ENABLED=1`, and that `WEBRTC_SERVICE_URL` and `WEBRTC_PUBLIC_WS_URL` are set (or configured under WebRTC Settings after Hostname is set). See main [README](../blob/main/README.md) "WebRTC (group calls)."
 - **Can't connect / no audio** - Verify firewall allows UDP ports (default 40000–40200, or 41000–41100 in Docker). Behind NAT, set `MEDIASOUP_ANNOUNCED_IP` to the server's public IP.
+- **Stale WebSocket URL after domain change** - Confirm Hostname and WebRTC Settings still match the public host.
 - **Logs:** `docker compose logs webrtc` or `pm2 logs webrtc`.
 
 See [Group calls](Group-calls.md).

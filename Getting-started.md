@@ -68,16 +68,19 @@ In the episode editor you can:
 - **Upload** an existing audio file as a segment.
 - **Insert from library** - add intros, outros, or bumpers you’ve uploaded to your library.
 
-Reorder segments, trim or split them, remove silence, and when ready click **Make Final Episode** to generate the final audio file. See [Segments](Segments.md) for details.
+Reorder segments, trim or split them, remove silence, and when ready click **Build Final Episode** to generate the final audio file. See [Segments](Segments.md) for details.
 
 ---
 
 ## Next steps
 
-- **[Podcasts](Podcasts.md)** - Configure your show, collaborators, and permissions.
-- **[Episodes](Episodes.md)** - Manage episodes and the editor.
-- **[Segments](Segments.md)** - Recording, library inserts, trimming, transcripts, and making the final episode.
+- **[Podcasts](Podcasts.md)** - Configure your show, collaborators, Podcast 2.0 metadata, and permissions. You can also **import** an existing show from an RSS URL on the dashboard.
+- **[Episodes](Episodes.md)** - Manage episodes, polls, and the editor.
+- **[Segments](Segments.md)** - Recording, library inserts, trimming, chapters/soundbites, transcripts, and building the final episode.
 - **[Library](Library.md)** - Upload and manage reusable audio.
+- **[Public feeds and embed](Public-feeds-and-embed.md)** - Share public pages, player features, and embeds.
+- **[Stripe payments](Stripe-payments.md)** - Sell access with your own Stripe keys (when enabled).
 - **[Export and delivery](Export-and-delivery.md)** - Deploy your RSS and audio to S3, FTP, or other targets.
+- **[Analytics](Analytics.md)** - Listener and crawler stats for your show.
 
 For installation and server configuration, see the main [README](../blob/main/README.md) and [Deployment](Deployment.md).

@@ -8,47 +8,83 @@ A **show** (podcast) is the top-level container in HarborFM. Each show has its o
 
 ### Create a new podcast
 
-1. From the **dashboard**, click the option to create a **new podcast** (e.g. "New podcast" or "Create show").
+1. From the **dashboard**, click **New podcast** (or the create-show control).
 2. Enter a **name** for the show (and any other required fields).
 3. Save or continue. You'll land on the show's main page.
 
 You can then add episodes and configure show settings. The dashboard lists all shows you own or collaborate on.
 
+### Import from RSS
+
+From the dashboard you can **import** an existing podcast from an RSS URL. Import runs in the background with a dismissible progress panel (progress bar and status). The feed URL dialog closes after import starts; Import stays disabled while an import is in progress. Harbor round-trips Podcast 2.0 show and episode metadata when present, saves cover images locally, and can import chapters.json / transcript.srt when linked (ASR is skipped when a transcript is imported).
+
 ### Next steps
 
 - **[Show settings and artwork](#show-settings-and-artwork)** - Set artwork, description, categories, and social links.
+- **[Podcast 2.0 and page customizations](#podcast-20-and-page-customizations)** - Funding, podroll, trailers, and public page options.
+- **[Stripe payments](Stripe-payments.md)** - Paid access with your own Stripe keys.
 - **[Collaborators and permissions](#collaborators-and-permissions)** - Invite others and set their roles.
 - **[Episodes](Episodes.md)** - Create and manage episodes for this show.
+- **[Analytics](Analytics.md)** - Listener and crawler stats for the show.
 
 ## Show settings and artwork
 
-From the **show page** (or **Settings** for the show) you can configure how your podcast appears and where it's delivered.
+From the **show page** you can configure how your podcast appears and where it's delivered. The header groups **Episodes** / **Analytics** actions and public links (including **Public Page** and **Reviews**). Closing major edit dialogs prompts if there are unsaved changes (Keep editing / Discard).
 
 ### Artwork and metadata
 
 - **Artwork** - Upload a cover image for the show. This is used in the RSS feed and on public pages.
 - **Description** - Show description for the feed and any public show page.
-- **Categories** - Podcast categories (e.g. for Apple Podcasts) if supported.
-- **Explicit** - Mark the show as explicit if applicable.
-- **Social links** - Add links (e.g. website, Twitter, Patreon) shown on the show or feed.
+- **Categories** - Podcast categories (e.g. for Apple Podcasts).
+- **Explicit** - Mark the show as explicit if applicable (`itunes:explicit` is emitted as `true` / `false` in RSS).
+- **Listen on & Follow** - Platform links (Apple Podcasts, Spotify, Amazon Music, and others) and social links (including Discord under Follow). Edit via Platform & Social Links on the show.
 
-Exact fields depend on your HarborFM version; use the show's **Settings** or **Edit** UI to see all options.
+### Cast (hosts and guests)
+
+Add **cast members** at the show level, then assign hosts and guests per episode. Public cast hosts can appear in RSS as Podcast 2.0 `<podcast:person>` when configured. See [Episodes](Episodes.md) for per-episode assignment.
 
 ### Podcast delivery (export)
 
-On the show page you can configure **Podcast Delivery**: where the RSS feed and episode audio are deployed (e.g. S3, R2, FTP, SFTP, WebDAV, IPFS, SMB). Credentials are stored encrypted. See [Export and delivery](Export-and-delivery.md).
+On the show page you can configure **Podcast Delivery**: where the RSS feed and episode audio are deployed (e.g. S3, R2, FTP, SFTP, WebDAV, IPFS, SMB). Credentials are stored encrypted. Deploy also includes chapters.json when chapters exist. See [Export and delivery](Export-and-delivery.md).
 
 ### Subscriber and contact options
 
-- **Subscriber Only Messages** - When **Subscribers Enabled** is on, the toggle **Subscriber Only Messages** (off by default) restricts the **Message** button on public podcast and episode pages to visitors signed in as subscribers. The contact API returns 403 for that podcast when the request is not from an authenticated subscriber.
+- **Subscriber Only Messages** - When **Subscribers Enabled** is on, the toggle **Subscriber Only Messages** (off by default) restricts the **Message** button on public podcast and episode pages to visitors signed in as subscribers.
 - **Show Scheduled Episodes** - The toggle **Show Scheduled Episodes** (off by default) appears below **Allow Unapproved Reviews** in Edit Podcast Details. When on, episodes that are scheduled or published with a future publish date appear on the public feed and episode pages with a **Premiering [date]** placeholder instead of the player; markers, waveforms, and audio are not loaded or served until the release date.
-- **Reviews** - You can enable optional CAPTCHA and subscriber-only reviews per podcast. Managers and owners can approve or hide reviews in the show or admin UI. For how listeners submit and see reviews, see [Public feeds and embed: Reviews](Public-feeds-and-embed.md#reviews).
+- **Reviews** - You can enable optional CAPTCHA and subscriber-only reviews per podcast. Managers and owners can approve or hide reviews in the show UI. For how listeners submit and see reviews, see [Public feeds and embed: Reviews](Public-feeds-and-embed.md#reviews).
+
+### Payments (Stripe)
+
+If your account has Stripe enabled (`canStripe`), open **Payments** on the show to connect credential packs, attach a pack, enable **Accept Stripe payments on this show**, and manage plans, coupons, and refund requests. Managers can attach an existing owner pack and toggle payments; only the owner can create or edit packs. Full flow: [Stripe payments](Stripe-payments.md).
+
+### Custom domain and Public Page
+
+When the podcast uses a **linking or managed domain**, **Public Page** (and dashboard Feed) open that domain instead of `/feed/{slug}` on the app host. Group-call join links also use the custom domain when configured. See [Public feeds and embed](Public-feeds-and-embed.md#custom-domain).
 
 ### See also
 
 - [Creating a show](#creating-a-show)
 - [Collaborators and permissions](#collaborators-and-permissions)
 - [Export and delivery](Export-and-delivery.md)
+- [Stripe payments](Stripe-payments.md)
+
+## Podcast 2.0 and page customizations
+
+### More tab (show and episode)
+
+Show and episode **More** tabs edit Podcast 2.0 fields such as funding, license, update frequency, block, chat, location, publisher, podroll, social interact, txt, value, and (on episodes) content links and image. Podroll can **Fetch from an RSS URL** to autofill fields. Matching tags are emitted in channel/item RSS (including trailers, multi-funding, podroll, soundbites, and host `<podcast:person>` from public cast).
+
+### Public page features
+
+These appear on the public feed when configured (see [Public feeds and embed](Public-feeds-and-embed.md)):
+
+- **Featured Trailer** - Playable trailer above Listen on / Follow when listenable; omitted from the Episodes list while featured. Trailer and Bonus type pills on episode cards.
+- **Recommended Podcasts** - Podroll block above Reviews.
+- **Support The Show** - Funding links on the podcast page (and episode page, with episode links falling back to show links).
+
+### Page Customizations
+
+Use **Page Customizations** for per-show **accent color** and visibility toggles (author, descriptions, funding, podroll, cast, reviews, and related blocks).
 
 ## Collaborators and permissions
 
@@ -60,16 +96,17 @@ You can invite other users to work on a show with a specific **role**. Access is
 |------|------------------|
 | **View** | List/read podcast and episodes, stream audio, view analytics. Read-only. |
 | **Editor** | Everything in view, plus: edit segments, record new sections, render/build the final episode. |
-| **Manager** | Everything in editor, plus: create/update episodes and episode artwork, edit show details, configure **Podcast Delivery**, manage collaborators (invite, change role, remove). |
-| **Owner** | Full control. Only the owner can delete the podcast or transfer ownership. |
+| **Manager** | Everything in editor, plus: create/update episodes and episode artwork, edit show details, configure **Podcast Delivery**, manage collaborators (invite, change role, remove). Can attach an owner Stripe pack and toggle payments. |
+| **Owner** | Full control. Only the owner can delete the podcast or transfer ownership. Only the owner can create, edit, or delete Stripe credential packs. |
 
 - **New episode** is available only to **managers** and the **owner**; view and editor roles see it disabled.
-- **Storage** for the show (recorded segments, episode source audio) counts against the **podcast owner's** storage limit. If the owner is at or near their limit, "Record new section" may be disabled for everyone on that show.
+- **Storage** for the show (recorded segments, episode source audio) counts against the **podcast owner's** storage limit. If the owner is at or near their limit, Record new section may be disabled for everyone on that show.
+- **Stripe (`canStripe`)** is an account flag, not a show role. It gates whether the user can use Stripe Payments at all. See [Stripe payments](Stripe-payments.md).
 
 ### Inviting collaborators
 
-1. Open the **show** and go to **Settings** (or the show's settings area).
-2. Find **Collaborators** and click to **invite** (or add collaborator).
+1. Open the **show** and go to **Collaborators** (or the show's settings area).
+2. Click to **invite** a collaborator.
 3. Enter the collaborator's **email** and choose a **role** (view, editor, manager).
 4. Send the invite. If the person doesn't have an account yet, the UI can send an "invite to the platform" email (rate-limited by the instance).
 
@@ -83,4 +120,5 @@ From the same Collaborators section you can change a user's role or remove them.
 
 - [Creating a show](#creating-a-show)
 - [Show settings and artwork](#show-settings-and-artwork)
+- [Analytics](Analytics.md)
 - Main [README](../blob/main/README.md) - "Permissions" section for full role table

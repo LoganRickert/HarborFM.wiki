@@ -17,7 +17,7 @@ Credentials are encrypted at rest with the instance's `HARBORFM_SECRETS_KEY`. Fu
 
 ### Deploying
 
-After you've built an episode (**Make Final Episode**) and optionally published it, **deploy** so the updated feed and new/changed audio files are pushed to the remote. The UI typically has a "Deploy" or "Push" action for each export. Only changed files are uploaded (the app uses ETag or similar to skip unchanged files).
+After you've built an episode (**Build Final Episode**) and optionally published it, **deploy** so the updated feed and new/changed audio files are pushed to the remote. When the episode has chapters, **chapters.json** is included in the deploy. The UI has a Deploy/Push action for each export. Only changed files are uploaded (the app uses ETag or similar to skip unchanged files).
 
 ### Public base URL
 
@@ -25,7 +25,7 @@ Many export types let you set a **public base URL** (e.g. your CDN or bucket URL
 
 ### Analytics note
 
-If you serve your podcast from a **remote** destination (e.g. S3 or your own CDN), the built-in analytics in HarborFM do not track plays for those remote files. Analytics apply to listens that go through the HarborFM host. See the main [README](../blob/main/README.md).
+If you serve your podcast from a **remote** destination (e.g. S3 or your own CDN), the built-in analytics in HarborFM do not track plays for those remote files. Analytics apply to listens that go through the HarborFM host. See [Analytics](Analytics.md) and the main [README](../blob/main/README.md).
 
 ### See also
 

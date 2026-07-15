@@ -27,26 +27,37 @@ Open `http://localhost:3001` (or your host and port). Get the one-time setup URL
 
 ### Docker Compose (full stack)
 
-The repo's `docker-compose` can run the app with **nginx** or **Caddy**, Let's Encrypt, optional **WebRTC**, Whisper, Fail2Ban. Quick start without cloning the repo:
+The repo's `docker-compose` can run the app with **Caddy** (default) or **nginx**, Let's Encrypt, optional **WebRTC**, Whisper, and Fail2Ban. Quick start without cloning the repo:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/loganrickert/harborfm/main/install.sh | bash
 ```
 
-Follow prompts for domain and cert email. For **WebRTC**, use the `webrtc` profile:
+Follow prompts for domain and reverse proxy. **`install.sh` defaults to Caddy**; nginx is optional (with Let's Encrypt or a self-signed cert). For **WebRTC**, enable it during install or use the `webrtc` compose profile with your proxy profile, for example:
 
 ```bash
+docker compose --profile caddy --profile webrtc up -d
+# or, if you chose nginx:
 docker compose --profile nginx --profile webrtc up -d
 ```
 
-Required .env for WebRTC: `WEBRTC_ENABLED`, `WEBRTC_SERVICE_URL`, `WEBRTC_PUBLIC_WS_URL`, `WEBRTC_SERVICE_SECRET`, `RECORDING_CALLBACK_SECRET`, and behind NAT, `MEDIASOUP_ANNOUNCED_IP`. See main [README](../blob/main/README.md) "WebRTC (group calls)."
+Required .env for WebRTC: `WEBRTC_ENABLED`, `WEBRTC_SERVICE_URL`, `WEBRTC_PUBLIC_WS_URL`, `WEBRTC_SERVICE_SECRET`, `RECORDING_CALLBACK_SECRET`, and behind NAT, `MEDIASOUP_ANNOUNCED_IP`. After Hostname is set in **Settings**, WebRTC Settings values take precedence over `WEBRTC_*` env vars (env still seeds empty settings). See main [README](../blob/main/README.md) "WebRTC (group calls)."
 
-Certificate renewal is typically done via cron (e.g. `docker compose run --rm --entrypoint certbot certbot renew`). Run `docker compose` from the install directory so paths in `.env` (e.g. `INSTALL_DIR`) are correct.
+### Updating an install.sh deploy
+
+`install.sh` also installs **`update.sh`** in the install directory. Run it from that directory to refresh compose configs and images. Configs and images are fetched while the stack stays up; downtime is only the brief recreate step. When `WEBRTC_ENABLED=1`, `update.sh` passes the `webrtc` profile to `down` / `pull` / `up` so the webrtc image is pulled and the container is recreated. Always run `docker compose` from the install directory so paths in `.env` (e.g. `INSTALL_DIR`) resolve correctly.
+
+Certificate renewal for nginx+certbot is typically done via cron (e.g. `docker compose run --rm --entrypoint certbot certbot renew`). Caddy renews certificates itself.
+
+### Stripe webhooks (payments)
+
+If show owners use [Stripe payments](Stripe-payments.md), each credential pack needs a webhook URL pointed at your public host. See that page and the main [README](../blob/main/README.md) "Stripe payments" section. Locally you can use `pnpm stripe:listen`.
 
 ### See also
 
 - [Terraform (AWS / Vultr)](#terraform-aws--vultr)
 - [Environment variables](#environment-variables)
+- [Stripe payments](Stripe-payments.md)
 - Main [README](../blob/main/README.md) - Docker, Docker Compose Quick Start, WebRTC
 
 ## Terraform (AWS / Vultr)
@@ -95,6 +106,8 @@ aws ec2 describe-images --region us-east-2 --owners 136693071363 \
 - [Environment variables](#environment-variables)
 - Main [README](../blob/main/README.md) - Deploy with Terraform
 
+If you want to manage multiple instances from a web UI instead of running Terraform manually, use the **[Instance manager](Instance-manager.md)**.
+
 ## Environment variables
 
 HarborFM is configured mainly via **environment variables**. Below is a short overview; the full table is in the main [README](../blob/main/README.md) ("Docker environment variables").
@@ -102,7 +115,7 @@ HarborFM is configured mainly via **environment variables**. Below is a short ov
 ### Essential for production
 
 - **JWT_SECRET** - Required for signing sessions; use a long random string (e.g. `openssl rand -base64 32`).
-- **HARBORFM_SECRETS_KEY** - Optional; used to encrypt export credentials (base64/base64url). If you use Podcast Delivery, set this.
+- **HARBORFM_SECRETS_KEY** - Optional; used to encrypt export credentials and Stripe credential packs (base64/base64url). Set this if you use Podcast Delivery or [Stripe payments](Stripe-payments.md).
 - **DATA_DIR** - Where the DB, uploads, processed audio, RSS, artwork, and library live (Docker often `/data`).
 - **SECRETS_DIR** - Where JWT and secrets key files are stored (Docker often `/secrets`). Can be omitted if you pass secrets via env.
 
@@ -132,4 +145,5 @@ The README table includes: upload size limits (episode, segment, library, artwor
 
 - [Docker and Compose](#docker-and-compose)
 - [Terraform (AWS / Vultr)](#terraform-aws--vultr)
+- [Instance manager](Instance-manager.md) - Managing multiple instances and its own env vars
 - Main [README](../blob/main/README.md) - Docker environment variables (full table)
