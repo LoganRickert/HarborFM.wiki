@@ -22,7 +22,7 @@ Episodes in the list are grouped into **Draft**, **Scheduled**, and **Published*
 ### Next steps
 
 - **[Episode editor overview](#episode-editor-overview)** - Build the episode from segments, trim, and render.
-- **[Publishing and status](#publishing-and-status)** - Set draft/scheduled/published and publish to your feed.
+- **[Publishing and status](#publishing-and-status)** - Set draft/scheduled/published, optional expiration, and publish to your feed.
 - **[Segments](Segments.md)** - Recording, uploading, library inserts, chapters/soundbites, and building the final episode.
 
 ## Episode editor overview
@@ -33,7 +33,7 @@ The **episode editor** is where you build an episode from a list of **segments**
 
 - **Segment list** - The ordered list of segments that will be concatenated into the final episode. Each segment is either recorded for this episode, uploaded as a file, or inserted from your [library](Library.md).
 - **Waveform / segment editor** - Visual representation used for trimming, markers, and positioning. See [Segments](Segments.md).
-- **Show Notes** - Collapsible panel for planning call topics: add topics with optional duration (5–30 min), mark items as discussed, drag to reorder, and choose whether guests can see notes (host only or share with guests). Collapsed by default. When shared, guests on a [group call](Group-calls.md) can open **See Show Notes**.
+- **Show Notes** - Collapsible panel for planning call topics: add topics with optional duration (5–30 min), mark items as discussed, drag to reorder, and choose whether guests can see notes (host only or share with guests). Collapsed by default. When shared, guests on a [group call](Group-calls.md) can open **See Show Notes**. (Listener-facing attachments are [Episode Files](#episode-files), not this checklist.)
 - **Final Episode box** - Collapsible publishing panel and action tiles for build, export, chapters, soundbites, transcript, and (when allowed) video. See [Publishing and status](#publishing-and-status).
 - **More tab** - Episode Podcast 2.0 fields, cast assignment, delete episode (owner/admin), and related metadata. See [Podcasts: Podcast 2.0](Podcasts.md#podcast-20-and-page-customizations).
 
@@ -81,6 +81,31 @@ Episodes can have a **status** (draft, scheduled, published) that controls wheth
 When changing status from draft/scheduled to published, `publish_at` is set to now if it was empty. **Publish** and **Scheduled** stay disabled in the publishing panel until a **final build** exists.
 
 If the show has **Show Scheduled Episodes** enabled (see [Podcasts: Show settings](Podcasts.md#show-settings-and-artwork)), scheduled or future-dated published episodes appear on the public feed and episode pages as **Premiering [date]** until the release time; audio and waveforms are not served until then.
+
+### Expiration
+
+Optional **Expires at** (datetime) in the publishing panel. When that time has passed, the episode is omitted from the public feed list, public RSS, sitemap, and public audio/video URLs. It stays in the studio (status does not change). If both **Publish at** and **Expires at** are set, Expires at must be after Publish at.
+
+By default, expired episodes are also omitted from subscriber/private feeds. Turn on **Keep expired episodes for subscribers** in Edit Show Details to leave them available on private feeds only (see [Podcasts: Show settings](Podcasts.md#show-settings-and-artwork)).
+
+### Subscriber Only
+
+The **Subscriber Only** toggle on an episode omits it from the public RSS and (when the show does not list subscriber episodes publicly) from the public episode list; it still appears in tokenized subscriber feeds. Optional **Subscriber only from** and **Subscriber only until** datetimes refine when that gating is active:
+
+- No dates: always subscriber-only while the toggle is on (previous behavior).
+- Start only: public until that time, then subscriber-only.
+- End only: subscriber-only until that time, then public again.
+- Both: subscriber-only only while inside the window.
+
+The toggle is not cleared when the window ends; public surfaces simply stop treating the episode as gated. If both dates are set, start must be before end.
+
+### Episode Files
+
+On the Final Episode card, **Episode Files** (requires **Can Upload Episode Files**) opens a dialog to attach files and links for listeners. Uploaded files are stored under the episode, named with a UUID on disk, and count toward the show owner's storage limit (freed on delete). Allowed types include common images (JPEG, PNG, GIF, WebP, HEIC), PDF, Office (docx/xlsx/pptx), ZIP, and plain text; uploads are checked by magic bytes.
+
+On the public episode page, Episode Files appear in a collapsed-by-default card between the description and Support The Show. Images open in a lightbox; YouTube and Vimeo links embed; other links and files download or open externally.
+
+This is separate from **Show Notes** in the episode editor, which is a private talking-points checklist for hosts and guests during production.
 
 ### Publishing workflow
 

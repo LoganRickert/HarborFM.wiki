@@ -27,7 +27,7 @@ Depending on show configuration (see [Podcasts: Podcast 2.0](Podcasts.md#podcast
 - **Cast** - Public cast when visibility allows.
 - **Reviews** - See [Reviews](#reviews).
 
-**Page Customizations** control accent color and which blocks are visible.
+**Page Customizations** control page theme, accent color, and which blocks are visible. Packaged Liquid themes replace the default SPA feed layout. See [Page themes](Page-themes.md).
 
 ### Episode player
 
@@ -58,7 +58,7 @@ Private feed URLs use a per-subscriber token (prefix from `SUBSCRIBER_TOKEN_PREF
 When the podcast uses a **linking or managed domain**:
 
 - **Public Page** opens that domain (not `/feed/{slug}` on the app host)
-- The HarborFM header (name and logo) is hidden on feed pages; an admin **White Label** name can replace "HarborFM" on public surfaces when set (see [Admin and settings](Admin-and-settings.md#account-and-access))
+- The HarborFM header (name and logo) is hidden on feed pages; an admin **White Label** name can replace "HarborFM" on public surfaces (headers, share titles, meta) when set (see [Admin and settings](Admin-and-settings.md#account-and-access))
 - Podcast cover is used as the favicon when available
 - Open Graph meta uses podcast-specific title, description, URL, and cover
 - `robots.txt` and `/api/sitemap.xml` resolve to that show’s host only (homepage `/` and `/{episodeSlug}`)
@@ -73,7 +73,7 @@ When the podcast uses a **linking or managed domain**:
 
 ## Reviews
 
-Podcast and episode **reviews** let listeners submit ratings and comments (name, email, rating, body). Submission is public; the show can optionally require **CAPTCHA** and restrict reviews to **subscribers only** (configured in [Edit Podcast Details](Podcasts.md#show-settings-and-artwork)). After submitting, the author may receive a verification email with links to **verify** or **delete** their review. The public list can filter by verified/approved status; visitors can delete their own review, and managers/owners can approve, hide, or delete. Hiding a review does not block a new submit with the same email. Spam-flagged reviews from verified accounts stay unapproved so Approve can clear the flag. If the instance has it enabled, an optional **LLM spam check** runs on new reviews.
+Podcast and episode **reviews** let listeners submit ratings and comments (name, email, rating, body). Submission is public; the show can optionally require **CAPTCHA** and restrict reviews to **subscribers only** (configured in [Edit Podcast Details](Podcasts.md#show-settings-and-artwork)). After submitting, the author may receive a verification email with links to **verify** or **delete** their review. The public list can filter by verified/approved status and load more pages when available; visitors can delete their own review, and managers/owners can approve, hide, or delete. Hiding a review does not block a new submit with the same email. Spam-flagged reviews from verified accounts stay unapproved so Approve can clear the flag. If the instance has it enabled, an optional **LLM spam check** runs on new reviews.
 
 ## Embedding the player
 

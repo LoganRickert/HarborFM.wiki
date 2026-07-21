@@ -19,6 +19,7 @@ Screenshots referenced in the guides live in the repository’s [`screenshots/`]
 ### Podcasts & episodes
 
 - **[Podcasts](Podcasts.md)** - Creating a show, settings and artwork, collaborators, Podcast 2.0 metadata, and permissions.
+- **[Page themes](Page-themes.md)** - Liquid page themes (Fluid/Folio, import, Themes studio, authoring).
 - **[Episodes](Episodes.md)** - Creating episodes, the episode editor, polls, publishing, and video.
 - **[Segments](Segments.md)** - Recording, uploading, library inserts, trim/split/silence, chapters and soundbites, transcripts and LLM, building the final episode.
 - **[Library](Library.md)** - Managing reusable audio (intros, outros, bumpers).
@@ -28,7 +29,7 @@ Screenshots referenced in the guides live in the repository’s [`screenshots/`]
 
 - **[Group calls](Group-calls.md)** - WebRTC remote recording: starting and joining calls, settings and recordings.
 - **[Export and delivery](Export-and-delivery.md)** - Podcast delivery (RSS + audio): overview, S3/R2, FTP/SFTP/WebDAV/IPFS/SMB.
-- **[Public feeds and embed](Public-feeds-and-embed.md)** - Public feeds, paid access, player features, and embedding the episode player.
+- **[Public feeds and embed](Public-feeds-and-embed.md)** - Public feeds, paid access, player features, page themes on the feed, and embedding the episode player.
 - **[Stripe payments](Stripe-payments.md)** - Bring-your-own-key Stripe: plans, checkout, private RSS, and Manage Subscription.
 
 ### Admin & deployment

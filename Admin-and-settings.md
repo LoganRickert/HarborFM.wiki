@@ -16,7 +16,7 @@ The **System** tab shows instance version, command status, and system stats (mem
 
 - **Account registration** - Enable or disable whether new users can create accounts.
 - **Public feeds** - Enable or disable public podcast and episode pages and RSS feeds for listeners.
-- **White Label** - Optional name that replaces "HarborFM" on public feed headers, episode pages, and embed players when configured.
+- **White Label** - Optional name that replaces "HarborFM" on public feed headers, episode pages, share titles, embed players, and related public surfaces when configured.
 - **Welcome banner** - Optional message shown to users (e.g. on login or dashboard).
 - **Hostname** - Set the public hostname so SSO callbacks, WebRTC public WebSocket URL, and related links stay correct. Changing Hostname updates the WebRTC public WebSocket URL when it still pointed at the previous host. Once set in WebRTC Settings, those values take precedence over `WEBRTC_*` env vars.
 
@@ -24,6 +24,7 @@ The **System** tab shows instance version, command status, and system stats (mem
 
 - **Default limits for new users** - Max podcasts, max episodes, max storage per user when they sign up. Can be overridden per user in [User management](#user-management).
 - **`defaultCanStripe`** - Whether newly registered users get Stripe Payments access. Default is on. See [Stripe payments](Stripe-payments.md).
+- **`defaultCanImportTheme`** - Whether newly registered users can import and edit [page themes](Page-themes.md). Default is on.
 
 ### Episode output
 
@@ -62,6 +63,7 @@ Admins can view and manage users from the **Users** page.
 - **Edit** - Change email, username, or other profile fields; **change password** (set a new password for the user); **disable or enable** the account.
 - **Limits** - Set or override **max podcasts**, **max episodes**, and **max storage** for that user. If they hit a limit (e.g. storage), actions like Record new section may be disabled until the limit is raised or they free space.
 - **`canStripe`** - Per-user flag for Stripe Payments. When off, that user cannot open Stripe Payments or call Stripe API routes (403). Independent of show role. See [Stripe payments](Stripe-payments.md).
+- **`canImportTheme`** - Per-user flag for page themes. When off, that user cannot import, download, or edit theme packages (403). Selecting a server-wide theme on a show they manage still works. See [Page themes](Page-themes.md).
 - **Video generation** - Per-user permission (`canGenerateVideo`) when the instance allows video generation.
 
 ### Invite to platform
@@ -77,7 +79,7 @@ When inviting a **collaborator** to a show, if the person doesn't have an accoun
 
 ## SSO (OIDC / SAML)
 
-HarborFM supports **Single Sign-On** via **OIDC** (OpenID Connect) and **SAML**. Configured providers appear as sign-in options on the login page. Add and edit providers under **Settings → SSO (OIDC / SAML)**.
+HarborFM supports **Single Sign-On** via **OIDC** (OpenID Connect) and **SAML**. Configured providers appear as sign-in options on the login page. Add and edit providers under **Settings > SSO (OIDC / SAML)**.
 
 ### General
 

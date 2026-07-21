@@ -160,13 +160,13 @@ When you've added and arranged all segments, **render** the episode into a singl
 ### What happens
 
 1. In the **episode editor**, open the Final Episode box and click **Build Final Episode**.
-2. The server concatenates all enabled segments in order (using ffmpeg) and applies the instance's default output settings (e.g. mono/stereo, format). Output options are configured in **Settings → Final Episode Output**.
+2. The server concatenates all enabled segments in order (using ffmpeg) and applies the instance's default output settings (e.g. mono/stereo, format). Output options are configured in **Settings > Final Episode Output**.
 3. When the render finishes, the **final audio file** is associated with the episode. You can **download** it from the editor. Chapters and soundbites stay editable on the final waveform.
 4. If you change segments or order later, build again to generate a new version.
 
 ### Output settings
 
-Mono vs stereo, bitrate, and other output options are set at the **instance** level in **Settings → Final Episode Output**. Change them there if you want future renders to use different defaults.
+Mono vs stereo, bitrate, and other output options are set at the **instance** level in **Settings > Final Episode Output**. Change them there if you want future renders to use different defaults.
 
 ### After rendering
 

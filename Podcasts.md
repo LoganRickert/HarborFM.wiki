@@ -16,12 +16,13 @@ You can then add episodes and configure show settings. The dashboard lists all s
 
 ### Import from RSS
 
-From the dashboard you can **import** an existing podcast from an RSS URL. Import runs in the background with a dismissible progress panel (progress bar and status). The feed URL dialog closes after import starts; Import stays disabled while an import is in progress. Harbor round-trips Podcast 2.0 show and episode metadata when present, saves cover images locally, and can import chapters.json / transcript.srt when linked (ASR is skipped when a transcript is imported).
+From the dashboard you can **import** an existing podcast from an RSS URL. Import runs in the background with a dismissible progress panel (progress bar and status). The feed URL dialog closes after import starts; Import stays disabled while an import is in progress. HarborFM round-trips Podcast 2.0 show and episode metadata when present, saves cover images locally, and can import chapters.json / transcript.srt when linked (ASR is skipped when a transcript is imported).
 
 ### Next steps
 
 - **[Show settings and artwork](#show-settings-and-artwork)** - Set artwork, description, categories, and social links.
 - **[Podcast 2.0 and page customizations](#podcast-20-and-page-customizations)** - Funding, podroll, trailers, and public page options.
+- **[Page themes](Page-themes.md)** - Liquid themes, Themes studio, and authoring.
 - **[Stripe payments](Stripe-payments.md)** - Paid access with your own Stripe keys.
 - **[Collaborators and permissions](#collaborators-and-permissions)** - Invite others and set their roles.
 - **[Episodes](Episodes.md)** - Create and manage episodes for this show.
@@ -51,6 +52,7 @@ On the show page you can configure **Podcast Delivery**: where the RSS feed and 
 
 - **Subscriber Only Messages** - When **Subscribers Enabled** is on, the toggle **Subscriber Only Messages** (off by default) restricts the **Message** button on public podcast and episode pages to visitors signed in as subscribers.
 - **Show Scheduled Episodes** - The toggle **Show Scheduled Episodes** (off by default) appears below **Allow Unapproved Reviews** in Edit Podcast Details. When on, episodes that are scheduled or published with a future publish date appear on the public feed and episode pages with a **Premiering [date]** placeholder instead of the player; markers, waveforms, and audio are not loaded or served until the release date.
+- **Keep expired episodes for subscribers** - Off by default. When on, episodes past their **Expires at** time stay in subscriber/private feeds and private audio. The public feed and RSS always hide expired episodes. See [Episodes: Expiration](Episodes.md#expiration).
 - **Reviews** - You can enable optional CAPTCHA and subscriber-only reviews per podcast. Managers and owners can approve or hide reviews in the show UI. For how listeners submit and see reviews, see [Public feeds and embed: Reviews](Public-feeds-and-embed.md#reviews).
 
 ### Payments (Stripe)
@@ -84,7 +86,15 @@ These appear on the public feed when configured (see [Public feeds and embed](Pu
 
 ### Page Customizations
 
-Use **Page Customizations** for per-show **accent color** and visibility toggles (author, descriptions, funding, podroll, cast, reviews, and related blocks).
+Use **Page Customizations** for per-show **page theme**, **accent color**, and visibility toggles (author, descriptions, funding, podroll, cast, reviews, and related blocks).
+
+**Page Theme** options:
+
+- **Default HarborFM** - built-in React feed layout.
+- **Server-wide themes** - Fluid, Folio, and any theme an admin has promoted.
+- **Imported themes** - packages you imported under **Themes** (on podcasts you own).
+
+The picker shows preview images and a live **Preview** link when the theme provides them. Full details (Themes studio, package layout, mounts, gallery): [Page themes](Page-themes.md).
 
 ## Collaborators and permissions
 
@@ -102,6 +112,7 @@ You can invite other users to work on a show with a specific **role**. Access is
 - **New episode** is available only to **managers** and the **owner**; view and editor roles see it disabled.
 - **Storage** for the show (recorded segments, episode source audio) counts against the **podcast owner's** storage limit. If the owner is at or near their limit, Record new section may be disabled for everyone on that show.
 - **Stripe (`canStripe`)** is an account flag, not a show role. It gates whether the user can use Stripe Payments at all. See [Stripe payments](Stripe-payments.md).
+- **Page themes (`canImportTheme`)** is an account flag, not a show role. It gates whether the user can import, download, and edit theme packages. See [Page themes](Page-themes.md).
 
 ### Inviting collaborators
 

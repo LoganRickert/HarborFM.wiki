@@ -2,7 +2,7 @@
 
 HarborFM tracks listens and feed traffic for shows served from the HarborFM host. Open **Analytics** from the show page (managers, owners, and collaborators with the **View** role or above can see analytics).
 
-If you deploy audio only to a remote CDN via [Podcast Delivery](Export-and-delivery.md) and listeners never hit Harbor for enclosures, built-in play analytics for those remote files will not apply. Stats still cover traffic that goes through Harbor.
+If you deploy audio only to a remote CDN via [Podcast Delivery](Export-and-delivery.md) and listeners never hit HarborFM for enclosures, built-in play analytics for those remote files will not apply. Stats still cover traffic that goes through HarborFM.
 
 ## Overview charts
 
