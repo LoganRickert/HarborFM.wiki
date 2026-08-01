@@ -32,7 +32,12 @@ If you serve your podcast from a **remote** destination (e.g. S3 or your own CDN
 - [S3 and R2](#s3-and-r2-export)
 - [FTP, SFTP, WebDAV, IPFS, SMB](#ftp-sftp-webdav-ipfs-and-smb-export)
 - [Making the final episode](Segments.md#making-the-final-episode)
+- [Episode archive and backup](Episode-archive-and-backup.md)
 - Main [README](../blob/main/README.md) - Export section (full JSON examples and options)
+
+## Episode archive and backup
+
+Episode **Archive** and **Backup** use a separate **Archive Settings** destination on the show (not a Podcast Delivery row). They upload a project zip for offloading or remote copies. Full steps: [Episode archive and backup](Episode-archive-and-backup.md).
 
 ## S3 and R2 export
 

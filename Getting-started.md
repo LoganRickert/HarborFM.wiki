@@ -81,6 +81,7 @@ Reorder segments, trim or split them, remove silence, and when ready click **Bui
 - **[Public feeds and embed](Public-feeds-and-embed.md)** - Share public pages, player features, and embeds.
 - **[Stripe payments](Stripe-payments.md)** - Sell access with your own Stripe keys (when enabled).
 - **[Export and delivery](Export-and-delivery.md)** - Deploy your RSS and audio to S3, FTP, or other targets.
+- **[Episode archive and backup](Episode-archive-and-backup.md)** - Archive Settings, Archive, Backup / Dated Backup, and Restore.
 - **[Analytics](Analytics.md)** - Listener and crawler stats for your show.
 
 For installation and server configuration, see the main [README](../blob/main/README.md) and [Deployment](Deployment.md).

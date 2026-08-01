@@ -153,6 +153,10 @@ Exact prompts and models depend on instance configuration; see **Settings** (adm
 - Main [README](../blob/main/README.md) - Whisper and LLM env/config
 - [Admin: Global settings](Admin-and-settings.md#global-settings) - Whisper ASR and LLMs
 
+## Project zip and DAW round-trip
+
+**Export Project** / **Export Segment** writes a zip with per-segment DAW sidecars, including `timeline.otio` for DaVinci Resolve and `segment.rpp` for Reaper. After you edit cuts and trims in Resolve, overwrite `timeline.otio` in the zip and use **Import Project** or **Import Segment**, or on Manage Segment use **Import OTIO** with only the `.otio` file (same idea as **Import Reaper** for `.rpp`). When the OTIO hash differs from export (or you use Import OTIO), HarborFM rebuilds `tracks_manifest.json` from clip timing and remakes the segment mix. Fairlight FX are not re-imported. If both OTIO and Reaper sidecars changed in a zip import, OTIO takes precedence. Details are in the README inside each project zip.
+
 ## Making the final episode
 
 When you've added and arranged all segments, **render** the episode into a single audio file with **Build Final Episode**. After a successful build, the control is labeled **Final Episode**.
@@ -172,6 +176,7 @@ Mono vs stereo, bitrate, and other output options are set at the **instance** le
 
 - **Publish** - Use the publishing panel (Publish/Scheduled stay disabled until a final build exists). See [Publishing and status](Episodes.md#publishing-and-status).
 - **Podcast delivery** - If you've configured export (S3, FTP, etc.) on the show, deploy so the updated feed and audio (and chapters.json when present) are pushed to your remote. See [Export and delivery](Export-and-delivery.md).
+- **Archive / Backup** - With Archive Settings on the show, **Archive** uploads a project zip and frees local project files (feed audio stays). **Backup** / **Dated Backup** upload without deleting local files; you can restore a listed backup later. See [Episode archive and backup](Episode-archive-and-backup.md).
 - **Video** - When allowed, generate video from the final audio. See [Episodes: Video generation](Episodes.md#video-generation).
 - **Download** - Use the download option to get the file for manual upload to another platform.
 
@@ -184,4 +189,5 @@ The server may rate-limit how often you can run a final build per user (e.g. onc
 - [Episode editor overview](Episodes.md#episode-editor-overview)
 - [Publishing and status](Episodes.md#publishing-and-status)
 - [Export and delivery](Export-and-delivery.md)
+- [Episode archive and backup](Episode-archive-and-backup.md)
 - [Admin: Global settings](Admin-and-settings.md#global-settings) - Final Episode Output

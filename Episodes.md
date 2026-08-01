@@ -34,7 +34,8 @@ The **episode editor** is where you build an episode from a list of **segments**
 - **Segment list** - The ordered list of segments that will be concatenated into the final episode. Each segment is either recorded for this episode, uploaded as a file, or inserted from your [library](Library.md).
 - **Waveform / segment editor** - Visual representation used for trimming, markers, and positioning. See [Segments](Segments.md).
 - **Show Notes** - Collapsible panel for planning call topics: add topics with optional duration (5–30 min), mark items as discussed, drag to reorder, and choose whether guests can see notes (host only or share with guests). Collapsed by default. When shared, guests on a [group call](Group-calls.md) can open **See Show Notes**. (Listener-facing attachments are [Episode Files](#episode-files), not this checklist.)
-- **Final Episode box** - Collapsible publishing panel and action tiles for build, export, chapters, soundbites, transcript, and (when allowed) video. See [Publishing and status](#publishing-and-status).
+- **Scheduled meeting** - When WebRTC is enabled, schedule a future group call from the episode summary: reserve a join code and link, invite guests, then **Start Meeting** in the join window. Separate from ad-hoc **Start Group Call**. See [Group calls: Scheduled meetings](Group-calls.md#scheduled-meetings).
+- **Final Episode box** - Collapsible publishing panel and action tiles for build, download, Archive / Backup (when Archive Settings are configured), chapters, soundbites, transcript, and (when allowed) video. See [Publishing and status](#publishing-and-status) and [Episode archive and backup](Episode-archive-and-backup.md).
 - **More tab** - Episode Podcast 2.0 fields, cast assignment, delete episode (owner/admin), and related metadata. See [Podcasts: Podcast 2.0](Podcasts.md#podcast-20-and-page-customizations).
 
 ### Workflow
@@ -53,14 +54,14 @@ Assign **hosts** and **guests** from the show cast on the episode. Episode cast 
 
 ### Video generation
 
-When the instance allows video generation (`ALLOW_VIDEO_GENERATION` and FFmpeg) and your account has **canGenerateVideo**, you can generate a video from final episode audio and a background image (episode artwork or optional uploaded video cover). Configure spectrum/waveform style, resolution (480p/720p/1080p), and orientation. Status updates via polling and the episode WebSocket. Download and playback are available on the public feed when generated.
+When the instance allows video generation (`ALLOW_VIDEO_GENERATION` and FFmpeg) and your account has **canGenerateVideo**, you can generate a video from final episode audio and a background image (episode artwork or optional uploaded video cover). Configure spectrum/waveform style, resolution (480p/720p/1080p), and orientation (landscape, portrait, or square). Status updates via polling and the episode WebSocket. Download and playback are available on the public feed when generated.
 
 ### See also
 
 - [Creating episodes](#creating-episodes)
 - [Segments](Segments.md) - All segment-related tasks
 - [Library](Library.md) - Reusable intros, bumpers, etc.
-- [Group calls](Group-calls.md) - Remote guest recording and Show Notes for guests
+- [Group calls](Group-calls.md) - Scheduled meetings, remote guest recording, and Show Notes for guests
 
 ## Polls
 

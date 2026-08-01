@@ -27,8 +27,9 @@ Screenshots referenced in the guides live in the repository’s [`screenshots/`]
 
 ### Recording & delivery
 
-- **[Group calls](Group-calls.md)** - WebRTC remote recording: starting and joining calls, settings and recordings.
+- **[Group calls](Group-calls.md)** - WebRTC remote recording: scheduled meetings, starting and joining calls, dial-in, settings and recordings.
 - **[Export and delivery](Export-and-delivery.md)** - Podcast delivery (RSS + audio): overview, S3/R2, FTP/SFTP/WebDAV/IPFS/SMB.
+- **[Episode archive and backup](Episode-archive-and-backup.md)** - Archive Settings, Archive (free local disk), Backup / Dated Backup, and Restore.
 - **[Public feeds and embed](Public-feeds-and-embed.md)** - Public feeds, paid access, player features, page themes on the feed, and embedding the episode player.
 - **[Stripe payments](Stripe-payments.md)** - Bring-your-own-key Stripe: plans, checkout, private RSS, and Manage Subscription.
 

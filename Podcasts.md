@@ -48,6 +48,10 @@ Add **cast members** at the show level, then assign hosts and guests per episode
 
 On the show page you can configure **Podcast Delivery**: where the RSS feed and episode audio are deployed (e.g. S3, R2, FTP, SFTP, WebDAV, IPFS, SMB). Credentials are stored encrypted. Deploy also includes chapters.json when chapters exist. See [Export and delivery](Export-and-delivery.md).
 
+### Archive Settings
+
+Separately from Podcast Delivery, configure **Archive Settings** on the show (one remote destination) for episode **Archive** and **Backup**. See [Episode archive and backup](Episode-archive-and-backup.md).
+
 ### Subscriber and contact options
 
 - **Subscriber Only Messages** - When **Subscribers Enabled** is on, the toggle **Subscriber Only Messages** (off by default) restricts the **Message** button on public podcast and episode pages to visitors signed in as subscribers.
@@ -68,6 +72,7 @@ When the podcast uses a **linking or managed domain**, **Public Page** (and dash
 - [Creating a show](#creating-a-show)
 - [Collaborators and permissions](#collaborators-and-permissions)
 - [Export and delivery](Export-and-delivery.md)
+- [Episode archive and backup](Episode-archive-and-backup.md)
 - [Stripe payments](Stripe-payments.md)
 
 ## Podcast 2.0 and page customizations
@@ -106,7 +111,7 @@ You can invite other users to work on a show with a specific **role**. Access is
 |------|------------------|
 | **View** | List/read podcast and episodes, stream audio, view analytics. Read-only. |
 | **Editor** | Everything in view, plus: edit segments, record new sections, render/build the final episode. |
-| **Manager** | Everything in editor, plus: create/update episodes and episode artwork, edit show details, configure **Podcast Delivery**, manage collaborators (invite, change role, remove). Can attach an owner Stripe pack and toggle payments. |
+| **Manager** | Everything in editor, plus: create/update episodes and episode artwork, edit show details, configure **Podcast Delivery** and **Archive Settings**, manage collaborators (invite, change role, remove). Can attach an owner Stripe pack and toggle payments. |
 | **Owner** | Full control. Only the owner can delete the podcast or transfer ownership. Only the owner can create, edit, or delete Stripe credential packs. |
 
 - **New episode** is available only to **managers** and the **owner**; view and editor roles see it disabled.
