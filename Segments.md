@@ -130,8 +130,14 @@ When your instance has **Whisper ASR** and optionally **LLM** helpers configured
 
 1. In the **episode editor**, select or open a segment that has audio (recorded or uploaded).
 2. Use **Generate Transcript** (shown when a transcript provider is configured). Otherwise you can **upload SRT**.
-3. When the transcript is ready, you can **view** and edit it (SRT-style timings). Soft-delete in the transcript editor adds trim ranges; trimmed entries can be restored. Save persists trim ranges.
+3. When the transcript is ready, you can **view** and edit it (SRT-style timings). Soft-delete in the transcript editor adds trim ranges; trimmed entries can be restored. Save persists trim ranges. Tap the pencil on a cue to fix wording (Enter to save, Escape to cancel).
 4. Long self-hosted Whisper jobs use an extended HTTP timeout so they are less likely to fail while ASR is still running.
+
+For **multi-track** recordings (multiple host/guest takes), HarborFM can transcribe each person and merge them into one timeline. Manage Segment has a toggle to turn that off. In Track or Clip Settings, choose which lanes count toward multi-track transcription (**Include in transcript**). Cast **nicknames** (see [Podcasts: Cast](Podcasts.md#cast-hosts-and-guests)) label speakers when set.
+
+### Episode transcript
+
+After segments have transcripts, use the Final Episode **Transcript** controls to stitch them into one **episode transcript** in order. **Regenerate Transcript** redoes that stitch without rebuilding the episode audio. Download **SRT** or **TXT** (plain spoken text, no timestamps) from the Episode Transcript dialog. In Advanced Editor, toggle **Captions** for one-line transcript lanes under each track.
 
 Transcripts are useful for accessibility, show notes, and for using the LLM helper. The public episode player can open a seekable cue list when a transcript is available.
 

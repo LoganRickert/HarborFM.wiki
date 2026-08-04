@@ -75,6 +75,10 @@ When the podcast uses a **linking or managed domain**:
 
 Podcast and episode **reviews** let listeners submit ratings and comments (name, email, rating, body). Submission is public; the show can optionally require **CAPTCHA** and restrict reviews to **subscribers only** (configured in [Edit Podcast Details](Podcasts.md#show-settings-and-artwork)). After submitting, the author may receive a verification email with links to **verify** or **delete** their review. The public list can filter by verified/approved status and load more pages when available; visitors can delete their own review, and managers/owners can approve, hide, or delete. Hiding a review does not block a new submit with the same email. Spam-flagged reviews from verified accounts stay unapproved so Approve can clear the flag. If the instance has it enabled, an optional **LLM spam check** runs on new reviews.
 
+On **scheduled** episodes (and guest review preview links), the page shows **episode** reviews only (not podcast-level reviews). Writing a new review is blocked until the episode is released.
+
+Separately, hosts can email **guest episode review** preview links when an episode becomes scheduled or published unlisted. See [Episodes: Guest episode review](Episodes.md#guest-episode-review).
+
 ## Embedding the player
 
 When public feeds are enabled, you can embed a **single episode player** on another website using an iframe.

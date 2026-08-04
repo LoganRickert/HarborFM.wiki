@@ -44,6 +44,15 @@ From the **show page** you can configure how your podcast appears and where it's
 
 Add **cast members** at the show level, then assign hosts and guests per episode. Public cast hosts can appear in RSS as Podcast 2.0 `<podcast:person>` when configured. See [Episodes](Episodes.md) for per-episode assignment.
 
+On Show Cast you can set:
+
+- **Private email** - Backend only (not on public feeds). Used for meeting quick-invites, [guest episode review](Episodes.md#guest-episode-review) preview emails when the member is on the episode cast, and profile update requests.
+- **Nickname** - Short label for multi-speaker transcript speaker names (falls back to full name).
+- **Social links** - Multiple reorderable profile URLs; public feed and themes show platform icons when recognized.
+- **Time zone** - Private IANA zone so meeting invite emails show the time in that person’s zone.
+
+**Update** (when the member has an email) sends a profile link so they can propose changes (name, nickname, bio, photo, socials, time zone). You review, approve, or disregard. Links last 14 days (Expire or sending a new Update invalidates earlier). Reply-To is the person who sent the request.
+
 ### Podcast delivery (export)
 
 On the show page you can configure **Podcast Delivery**: where the RSS feed and episode audio are deployed (e.g. S3, R2, FTP, SFTP, WebDAV, IPFS, SMB). Credentials are stored encrypted. Deploy also includes chapters.json when chapters exist. See [Export and delivery](Export-and-delivery.md).

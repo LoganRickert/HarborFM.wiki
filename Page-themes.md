@@ -12,6 +12,7 @@ For show-level toggles (accent, which blocks appear), see [Podcasts: Page Custom
    - **Server-wide themes** - Fluid, Folio, and any theme an admin has promoted.
    - **Imported themes** - packages you imported under **Themes** (on podcasts you own).
 3. Optionally set **Primary Color** and visibility toggles (author, descriptions, funding, podroll, cast, reviews, and related blocks).
+4. Optionally set a **Meta Pixel ID**. Public podcast and episode pages load the pixel; when the site consent banner is enabled, it loads only after analytics consent.
 
 The picker shows package preview images when the theme provides one. When a theme sets `homepage` in `theme.json`, **Preview** opens that live URL.
 

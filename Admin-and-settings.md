@@ -36,7 +36,7 @@ The **System** tab shows instance version, command status, and system stats (mem
 - **Whisper ASR** - URL and options for the Whisper service used to generate transcripts. When set, users can generate transcripts in the episode editor.
 - **LLMs** - Ollama or OpenAI (or compatible) endpoint and API key for segment transcript helpers. When set, users can "ask" the LLM about a segment. Also used for optional review spam checks when enabled.
 - **Captcha** - reCAPTCHA or hCaptcha for registration, login, or public polls/reviews if enabled.
-- **Email** - SMTP (or SendGrid etc.) for password reset, verification, invite emails, review verification, and Stripe token recovery / receipts when configured.
+- **Email** - SMTP (or SendGrid etc.) for password reset, verification, invite emails, review verification, guest episode review previews, and Stripe token recovery / receipts when configured. **Email Event Tracking** (on by default) lets meeting invite and reminder emails report opens in Schedule Meeting.
 
 Changes are saved from the Settings page. Some options require environment variables; see the main [README](../blob/main/README.md) ("Docker environment variables") and [Deployment: Environment variables](Deployment.md#environment-variables).
 

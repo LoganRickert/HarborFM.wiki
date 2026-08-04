@@ -41,9 +41,12 @@ Invite creates are rate limited (default **5 per 5 minutes** per user) so share 
 ### Emails and calendar
 
 - **Creator confirmation** on create (if the creator account has email).
-- **Guest invite** emails with the join link, code, dial-in when enabled, an ICS calendar attachment, and a Google Calendar link. Reply-To and the calendar organizer use the host email when available.
+- **Guest invite** emails with the join link, code, dial-in when enabled, an ICS calendar attachment, and a Google Calendar link. Reply-To and the calendar organizer use the host email when available. Local times use a cast member’s private time zone when the invite is tied to cast; otherwise the host zone or UTC.
+- **4-hour reminder** emails go to emailed invitees and to the host who scheduled the call.
 - **Reschedule** and **cancel** emails go to guests who were invited by email (not link-only shares).
 - When the episode is **published for the first time**, emailed invitees get a one-time notice (not the host). Title or description edits do not send meeting emails.
+- **Guest episode review** - When the episode first becomes scheduled (or published and unlisted), HarborFM emails preview links to the meeting host, emailed invitees, and episode cast with an email. See [Episodes: Guest episode review](Episodes.md#guest-episode-review).
+- Invite and reminder emails can report **open** status when Email Event Tracking is on in Settings (default on). Schedule Meeting shows open status per invitee.
 
 ### See also
 
@@ -130,7 +133,7 @@ During a group call you can use in-call controls, chat, and soundboard, and save
 
 ### Show Notes for guests
 
-If the host enables guest visibility on the episode **Show Notes** panel, participants can open **See Show Notes** to view planned topics and durations. Notes update live over the call WebSocket. See [Episodes: Show Notes](Episodes.md#main-areas).
+Show Notes are **shared with guests by default**. Participants can open **See Show Notes** to view planned topics and durations (switch the episode panel to Host only if you want them private). Notes update live over the call WebSocket. See [Episodes: Show Notes](Episodes.md#main-areas).
 
 ### Recording the call
 

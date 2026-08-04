@@ -4,24 +4,24 @@ HarborFM tracks listens and feed traffic for shows served from the HarborFM host
 
 If you deploy audio only to a remote CDN via [Podcast Delivery](Export-and-delivery.md) and listeners never hit HarborFM for enclosures, built-in play analytics for those remote files will not apply. Stats still cover traffic that goes through HarborFM.
 
-## Overview charts
+## Primary metrics
 
-Default window is roughly the **last 2 weeks**, using the **server’s local timezone** (including today), so same-day traffic shows without waiting until tomorrow. Empty chart messages ("No data in the last 2 weeks") are centered in the chart area.
+- **Downloads** - Unique filtered audio downloads (listener traffic; crawlers and tiny probes are excluded)
+- **Unique listeners** - Deduplicated listeners over the selected range
+- **Apps** - Spotify, Apple Podcasts, Website, Other (website/theme players mark audio with `hf_src=web` so browser listens count as Website; RSS enclosure URLs are unchanged)
+- **Locations** - Country charts, with city detail in the table when GeoIP is configured
+- **Feed health** - Feed fetch overview; optional raw fetches when you need more detail
+- **Retention** - Website player reports playhead reach by episode (decile curve)
 
-Overview charts use **listener** totals by default. Charts distinguish:
+Filter by **start and end dates**, and which **published** episodes appear in the charts (defaults to the 5 newest). Draft and scheduled episodes are excluded from the Analytics episode list and related per-episode stats.
 
-- **Listeners** - Known podcast apps and normal clients
-- **Crawlers** - Directory agents and feed bots (e.g. Spotify/1.0, Amazon Music Podcast, feed bots)
+## Traffic classification
 
-Tiny partial Range probes (for example feed `preload` metadata) do not count as episode requests; full-file GETs still do. Public feed and embed players use `preload="none"` to avoid inflating stats.
+Charts distinguish listeners from **crawlers** (directory agents, bots, and denylisted scrapers such as Apple Watch and common directory crawlers). Tiny partial Range probes (for example feed `preload` metadata) do not count as downloads; full-file GETs still can. Public feed and embed players use `preload="none"` to avoid inflating stats.
 
-## Breakdowns
+Default window is roughly the **last 2 weeks**, using the **server’s local timezone** (including today), so same-day traffic shows without waiting until tomorrow.
 
-Stats (RSS, episode requests, episode listens, location) include a **source** dimension derived from User-Agent when possible: Apple Podcasts, Spotify, Google Podcasts, Pocket Casts, Overcast, or Other. Use this to see which apps drive traffic. GeoIP (GeoLite2) powers location when configured in [Admin settings](Admin-and-settings.md#integrations).
-
-## Episode charts and table
-
-Episode Requests and Listens **bar** charts show at most the **8 most recent episodes** (newest publish/update first), with taller charts so titles stay readable. The **table** view still lists every episode with full titles. When a show has more than eight episodes, a short note under the bar chart explains the limit.
+GeoIP (GeoLite2) powers location when configured in [Admin settings](Admin-and-settings.md#integrations).
 
 ## See also
 

@@ -33,7 +33,7 @@ The **episode editor** is where you build an episode from a list of **segments**
 
 - **Segment list** - The ordered list of segments that will be concatenated into the final episode. Each segment is either recorded for this episode, uploaded as a file, or inserted from your [library](Library.md).
 - **Waveform / segment editor** - Visual representation used for trimming, markers, and positioning. See [Segments](Segments.md).
-- **Show Notes** - Collapsible panel for planning call topics: add topics with optional duration (5–30 min), mark items as discussed, drag to reorder, and choose whether guests can see notes (host only or share with guests). Collapsed by default. When shared, guests on a [group call](Group-calls.md) can open **See Show Notes**. (Listener-facing attachments are [Episode Files](#episode-files), not this checklist.)
+- **Show Notes** - Collapsible panel for planning call topics: add topics with optional duration (5–30 min), mark items as discussed, drag to reorder, and choose whether guests can see notes (**Share with guests** by default, or Host only). Collapsed by default. When shared, guests on a [group call](Group-calls.md) can open **See Show Notes**. (Listener-facing attachments are [Episode Files](#episode-files), not this checklist.)
 - **Scheduled meeting** - When WebRTC is enabled, schedule a future group call from the episode summary: reserve a join code and link, invite guests, then **Start Meeting** in the join window. Separate from ad-hoc **Start Group Call**. See [Group calls: Scheduled meetings](Group-calls.md#scheduled-meetings).
 - **Final Episode box** - Collapsible publishing panel and action tiles for build, download, Archive / Backup (when Archive Settings are configured), chapters, soundbites, transcript, and (when allowed) video. See [Publishing and status](#publishing-and-status) and [Episode archive and backup](Episode-archive-and-backup.md).
 - **More tab** - Episode Podcast 2.0 fields, cast assignment, delete episode (owner/admin), and related metadata. See [Podcasts: Podcast 2.0](Podcasts.md#podcast-20-and-page-customizations).
@@ -50,7 +50,7 @@ The editor supports real-time collaboration: other users with access see segment
 
 ### Cast
 
-Assign **hosts** and **guests** from the show cast on the episode. Episode cast can appear on the public feed. See [Podcasts: Cast](Podcasts.md#cast-hosts-and-guests).
+Assign **hosts** and **guests** from the show cast on the episode. Episode cast can appear on the public feed. Members with a private email are included when HarborFM sends [guest episode review](#guest-episode-review) preview emails (if they were not already on the meeting invite list). See [Podcasts: Cast](Podcasts.md#cast-hosts-and-guests).
 
 ### Video generation
 
@@ -61,7 +61,8 @@ When the instance allows video generation (`ALLOW_VIDEO_GENERATION` and FFmpeg) 
 - [Creating episodes](#creating-episodes)
 - [Segments](Segments.md) - All segment-related tasks
 - [Library](Library.md) - Reusable intros, bumpers, etc.
-- [Group calls](Group-calls.md) - Scheduled meetings, remote guest recording, and Show Notes for guests
+- [Group calls](Group-calls.md) - Scheduled meetings, remote guest recording, Show Notes for guests, and meeting emails
+- [Guest episode review](#guest-episode-review) - Preview emails for hosts, invitees, and episode cast
 
 ## Polls
 
@@ -78,6 +79,10 @@ Episodes can have a **status** (draft, scheduled, published) that controls wheth
 - **Draft** - Not included in the public feed; visible only to you and collaborators in the app.
 - **Scheduled** - Set a publish date/time; the episode is not live for listeners until that time (unless **Show Scheduled Episodes** is on; see below).
 - **Published** - Included in the public RSS feed so subscribers and directories see the episode.
+
+### Unlisted
+
+On Overview, Publishing, and Build Final Episode Publishing (when status is scheduled or published), you can mark an episode **Unlisted**. Anyone with the link can open the episode page and listen when it is released, but the episode stays off the public feed list, RSS, and sitemap. Switching back to **draft** clears Unlisted.
 
 When changing status from draft/scheduled to published, `publish_at` is set to now if it was empty. **Publish** and **Scheduled** stay disabled in the publishing panel until a **final build** exists.
 
@@ -108,10 +113,22 @@ On the public episode page, Episode Files appear in a collapsed-by-default card 
 
 This is separate from **Show Notes** in the episode editor, which is a private talking-points checklist for hosts and guests during production.
 
+### Guest episode review
+
+When an episode first becomes preview-eligible (**draft** to **scheduled**, or **draft** to **published** and **unlisted**), and the episode has a [scheduled meeting](Group-calls.md#scheduled-meetings), HarborFM emails a one-time **review preview** link to:
+
+- The meeting host (account email)
+- Guests invited by email on that meeting
+- Episode cast members who have a private email and were not already on that list
+
+Recipients can open the link to preview audio (including scheduled episodes that are not public yet), **approve**, or leave **feedback**. The host is notified on response. Listed **published** episodes redirect preview links to the normal public episode URL. Reverting to **draft** revokes outstanding review tokens. Meta edits after the first notify do not send again.
+
+Email must be configured on the instance. See [Admin: Email](Admin-and-settings.md#integrations).
+
 ### Publishing workflow
 
 1. Build your episode in the [episode editor](#episode-editor-overview) and click **Build Final Episode** so the final audio file exists.
-2. Use the **Final Episode** publishing panel to set status to published (or scheduled).
+2. Use the **Final Episode** publishing panel to set status to published (or scheduled). Optionally mark **Unlisted** if you want a link-only release.
 3. If you use **Podcast Delivery** (export), deploy from the show's delivery settings so the updated RSS and audio are pushed to S3, FTP, or your other targets. See [Export and delivery](Export-and-delivery.md).
 
 Listeners see new episodes when they refresh the feed; if you use a CDN or external host, they may need to wait for cache or sync.

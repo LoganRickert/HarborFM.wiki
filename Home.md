@@ -20,7 +20,7 @@ Screenshots referenced in the guides live in the repository’s [`screenshots/`]
 
 - **[Podcasts](Podcasts.md)** - Creating a show, settings and artwork, collaborators, Podcast 2.0 metadata, and permissions.
 - **[Page themes](Page-themes.md)** - Liquid page themes (Fluid/Folio, import, Themes studio, authoring).
-- **[Episodes](Episodes.md)** - Creating episodes, the episode editor, polls, publishing, and video.
+- **[Episodes](Episodes.md)** - Creating episodes, the episode editor, polls, publishing, unlisted, and guest episode review.
 - **[Segments](Segments.md)** - Recording, uploading, library inserts, trim/split/silence, chapters and soundbites, transcripts and LLM, building the final episode.
 - **[Library](Library.md)** - Managing reusable audio (intros, outros, bumpers).
 - **[Analytics](Analytics.md)** - Listener and crawler stats, apps, and charts for your show.
